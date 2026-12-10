@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every $n\\times n$ complex Hermitian positive semidefinite matrix $H$ with $h_{ii}=1$ for all $i$, is the associated circulant matrix $C_H$ defined below positive semidefinite?",
+      "id": "universal-correlation-positivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) [NeZero n] (H : Matrix (Fin n) (Fin n) ℂ), H.PosSemidef → (∀ i, H i i = 1) →\n    (liTanCirculantTransform n H).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the rows and columns by $1,\\dots,n$, with $\\ell\\oplus k$ denoting the representative of $\\ell+k$ modulo $n$ in that index set.",
+      "id": "modular-index",
+      "lean_fragment": "∏ l : Fin n, ‖H l (l + Fin.ofNat n k)‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n$ be the cyclic shift with $(C_n)_{ij}=1$ when $j=i\\oplus 1$ and $0$ otherwise.",
+      "id": "cyclic-shift",
+      "lean_fragment": "(Matrix.of (fun i j : Fin n => if j = i + 1 then (1 : ℂ) else 0)) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonzero $h_{ij}$, let $\\theta_{ij}=\\operatorname{Arg}(h_{ij})\\in(-\\pi,\\pi]$ be its principal argument.",
+      "id": "principal-argument",
+      "lean_fragment": "Complex.arg (H l (l + Fin.ofNat n k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\theta_{ij}=0$ when $h_{ij}=0$.",
+      "id": "zero-entry",
+      "lean_fragment": "Complex.arg (H l (l + Fin.ofNat n k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nz_k=\\left(\\prod_{\\ell=1}^{n}|h_{\\ell,\\ell\\oplus k}|\\right)^{1/n}\n\\exp\\!\\left(\\frac{\\mathrm{i}}{n}\\sum_{\\ell=1}^{n}\\theta_{\\ell,\\ell\\oplus k}\\right),\n\\qquad 0\\le k<n.\n$$",
+      "id": "cyclic-coefficient",
+      "lean_fragment": "  (((∏ l : Fin n, ‖H l (l + Fin.ofNat n k)‖) ^ ((1 : ℝ) / n) : ℝ) : ℂ) *\n    Complex.exp (Complex.I * (((∑ l : Fin n, Complex.arg (H l (l + Fin.ofNat n k))) / n : ℝ) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_H=\\sum_{k=0}^{n-1}z_k C_n^k.\n$$",
+      "id": "circulant-transform",
+      "lean_fragment": "  ∑ k ∈ Finset.range n, liTanCirculantCoefficient n H k •\n    (Matrix.of (fun i j : Fin n => if j = i + 1 then (1 : ℂ) else 0)) ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8840c2ced07b20fe38e51b5613e48419a9cd6076",
+  "reading": {
+    "en": {
+      "contribution": "The target states the positivity question for the specified circulant transform on complex correlation matrices of every positive order. The fixed TrureTuring result gives an order-four disproof of the registered universal proposition.",
+      "credit": "Mao-Sheng Li and Yi-Xi Tan posed the positivity conjecture in arXiv:2412.08022v1 (2024), §III. Their order-three argument establishes circulant realization at that order. TrureTuring supplies the later fixed formal refutation.",
+      "motivation": "The paper studies when Bargmann invariants admit circulant Gram realizations. Its explicit transform preserves the cyclic product at the orders used in the paper, so positivity would place the resulting matrix in the same correlation class.",
+      "statement": "For every positive integer $n$ and every $n\\times n$ complex Hermitian positive semidefinite matrix $H$ with $h_{ii}=1$ for all $i$, is the associated circulant matrix $C_H$ defined below positive semidefinite?",
+      "title": "Li–Tan circulant positivity conjecture for correlation matrices"
+    },
+    "zh": {
+      "contribution": "冻结目标登记所有正阶复相关矩阵上这一特定循环化的半正定性猜想。TrureTuring 的固定声明以四阶实例否证整个已登记的全称命题。",
+      "credit": "Mao-Sheng Li 和 Yi-Xi Tan 在 2024 年预印本 arXiv:2412.08022v1 第 III 节提出猜想，论文的三阶论证给出该阶的循环实现。后续形式化否证来自 TrureTuring。",
+      "motivation": "原论文研究 Bargmann 不变量何时具有循环 Gram 矩阵实现。作者用本题的显式变换保持循环乘积，再问所得循环矩阵是否仍为半正定。",
+      "statement": "对每个正整数 $n$，设 $H$ 是任意 $n\\times n$ 复 Hermitian 半正定矩阵，且对所有 $i$ 都有 $h_{ii}=1$。下述循环化所得矩阵 $C_H$ 是否总是半正定？",
+      "title": "Li–Tan 相关矩阵循环化保半正定猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015940-9A9F-LiTanCirculantPositivity",
+  "review_scope": {
+    "boundary_cases": "Order zero is excluded. At order one the single input entry is one and the transform is the one-by-one identity. Offset zero and zero off-diagonal entries use the frozen conventions.",
+    "correspondence": {
+      "conclusion": "The associated C_H must be positive semidefinite. The requested direction is from admissibility of H to positivity of C_H.",
+      "correspondence": "Relabelling source indices by subtracting one aligns them with Fin n. Complex norms and arguments, the real reciprocal order, Finset.range and complex scalar matrix powers give the displayed transform.",
+      "definitions": "The finite cyclic shift points from row i to column i plus one. The coefficient combines the geometric mean of cyclic moduli with the exponential of the arithmetic mean of principal arguments.",
+      "hypotheses": "The frozen proposition takes every positive n and each complex Hermitian positive semidefinite H with unit diagonal, the H_n instance of the conjecture.",
+      "reviewer": "site-review-3qeCOJ7xFbVvs48fsqdYksDfGHyuSIH71hontsVk_Yk",
+      "scope": "The transform is defined for general complex matrices in the paper. The frozen title, manuscript and target register its correlation-matrix domain, consistent with the Bargmann application. The paper also poses a separate existence question for some circulant Gram realization.",
+      "source_statement": "Section III, p. 5 poses the positivity implication for the associated C_H after stating the Bargmann realization question. Section II, p. 2 defines the H_n correlation-matrix class in that setting."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the coefficient and transform directly. The proof candidate imports the fixed TrureTuring result. Target admission and proof verification run in their respective server workflows.",
+    "domains": "The order is a positive natural number and the scalar field is complex. Row and column indices both range over Fin n. Matrix.PosSemidef includes the Hermitian input condition.",
+    "nonvacuity": "The complex identity matrix is an admissible input for every order. The cited refutation uses an admissible order-four input with real positive entries.",
+    "preparer": "site-publication-8840c2ced07b20fe38e51b5613e48419a9cd6076",
+    "reviewer": "site-review-3qeCOJ7xFbVvs48fsqdYksDfGHyuSIH71hontsVk_Yk",
+    "source_sha256": "9b79530e16931a7e4564034dbb79554b5f7540db889392210dc435e9940b6659",
+    "target_digest": "a026e594bb004bfece9cbfff0ef4943eae2d6013d6639579bf4ffe41f2f4fad7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mao-Sheng Li",
+      "Yi-Xi Tan"
+    ],
+    "locator": "§III, p. 5, right column, the definition of the associated circulant matrix and the paragraph beginning “For the case when n = 3”.",
+    "path": "README.md",
+    "prior_credit": "Mao-Sheng Li and Yi-Xi Tan state the general positivity conjecture in §III. In §III, pp. 3–4, they prove the order-three circulant realization of Bargmann invariants.",
+    "revision": "8840c2ced07b20fe38e51b5613e48419a9cd6076",
+    "sha256": "9b79530e16931a7e4564034dbb79554b5f7540db889392210dc435e9940b6659"
+  },
+  "source_digest": "9b79530e16931a7e4564034dbb79554b5f7540db889392210dc435e9940b6659",
+  "sources": {
+    "README.md": {
+      "sha256": "9b79530e16931a7e4564034dbb79554b5f7540db889392210dc435e9940b6659"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder\n\nprivate noncomputable def liTanCirculantCoefficient (n : ℕ) [NeZero n]\n    (H : Matrix (Fin n) (Fin n) ℂ) (k : ℕ) : ℂ :=\n  (((∏ l : Fin n, ‖H l (l + Fin.ofNat n k)‖) ^ ((1 : ℝ) / n) : ℝ) : ℂ) *\n    Complex.exp (Complex.I * (((∑ l : Fin n, Complex.arg (H l (l + Fin.ofNat n k))) / n : ℝ) : ℂ))\n\nprivate noncomputable def liTanCirculantTransform (n : ℕ) [NeZero n]\n    (H : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  ∑ k ∈ Finset.range n, liTanCirculantCoefficient n H k •\n    (Matrix.of (fun i j : Fin n => if j = i + 1 then (1 : ℂ) else 0)) ^ k\n\n/-- The Li–Tan positivity claim for complex correlation matrices of positive order. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) [NeZero n] (H : Matrix (Fin n) (Fin n) ℂ), H.PosSemidef → (∀ i, H i i = 1) →\n    (liTanCirculantTransform n H).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "a026e594bb004bfece9cbfff0ef4943eae2d6013d6639579bf4ffe41f2f4fad7"
+  },
+  "target_id": "proposition"
+}
