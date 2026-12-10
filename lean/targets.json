@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015940-9A9F-LiTanCirculantPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every $n\\times n$ complex Hermitian positive semidefinite matrix $H$ with $h_{ii}=1$ for all $i$, is the associated circulant matrix $C_H$ defined below positive semidefinite?",
+          "title": "Li–Tan circulant positivity conjecture for correlation matrices",
+          "value": "Positivity of this explicit transform would give a circulant correlation matrix with the same Bargmann invariant as each input correlation matrix."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $H$ 是任意 $n\\times n$ 复 Hermitian 半正定矩阵，且对所有 $i$ 都有 $h_{ii}=1$。下述循环化所得矩阵 $C_H$ 是否总是半正定？",
+          "title": "Li–Tan 相关矩阵循环化保半正定猜想",
+          "value": "若这一显式变换保持半正定性，就能为每个输入相关矩阵构造一个具有相同 Bargmann 不变量的循环相关矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mao-Sheng Li",
+          "Yi-Xi Tan"
+        ],
+        "locator": "§III, p. 5, right column, the definition of the associated circulant matrix and the paragraph beginning “For the case when n = 3”.",
+        "path": "README.md",
+        "prior_credit": "Mao-Sheng Li and Yi-Xi Tan state the general positivity conjecture in §III. In §III, pp. 3–4, they prove the order-three circulant realization of Bargmann invariants.",
+        "revision": "8840c2ced07b20fe38e51b5613e48419a9cd6076",
+        "sha256": "9b79530e16931a7e4564034dbb79554b5f7540db889392210dc435e9940b6659"
+      },
+      "state": "preparing",
+      "target_digest": "a026e594bb004bfece9cbfff0ef4943eae2d6013d6639579bf4ffe41f2f4fad7"
+    }
+  }
 }
