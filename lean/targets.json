@@ -24,6 +24,30 @@
           "value": "若这一显式变换保持半正定性，就能为每个输入相关矩阵构造一个具有相同 Bargmann 不变量的循环相关矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero is excluded. At order one the single input entry is one and the transform is the one-by-one identity. Offset zero and zero off-diagonal entries use the frozen conventions.",
+        "correspondence": {
+          "conclusion": "The associated C_H must be positive semidefinite. The requested direction is from admissibility of H to positivity of C_H.",
+          "correspondence": "Relabelling source indices by subtracting one aligns them with Fin n. Complex norms and arguments, the real reciprocal order, Finset.range and complex scalar matrix powers give the displayed transform.",
+          "definitions": "The finite cyclic shift points from row i to column i plus one. The coefficient combines the geometric mean of cyclic moduli with the exponential of the arithmetic mean of principal arguments.",
+          "hypotheses": "The frozen proposition takes every positive n and each complex Hermitian positive semidefinite H with unit diagonal, the H_n instance of the conjecture.",
+          "reviewer": "site-review-3qeCOJ7xFbVvs48fsqdYksDfGHyuSIH71hontsVk_Yk",
+          "scope": "The transform is defined for general complex matrices in the paper. The frozen title, manuscript and target register its correlation-matrix domain, consistent with the Bargmann application. The paper also poses a separate existence question for some circulant Gram realization.",
+          "source_statement": "Section III, p. 5 poses the positivity implication for the associated C_H after stating the Bargmann realization question. Section II, p. 2 defines the H_n correlation-matrix class in that setting."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the coefficient and transform directly. The proof candidate imports the fixed TrureTuring result. Target admission and proof verification run in their respective server workflows.",
+        "domains": "The order is a positive natural number and the scalar field is complex. Row and column indices both range over Fin n. Matrix.PosSemidef includes the Hermitian input condition.",
+        "evidence": {
+          "audit_sha256": "539852bd9a762822304ecc2eaea1abcf44878930723e08c7ee506d27adeb0981",
+          "owner_pull_request": 1,
+          "proposal_sha256": "950c06e1f09c222b9ba2d7159be925c6a98625dd372e25671a3efee2fcfd7f9e"
+        },
+        "nonvacuity": "The complex identity matrix is an admissible input for every order. The cited refutation uses an admissible order-four input with real positive entries.",
+        "preparer": "site-publication-8840c2ced07b20fe38e51b5613e48419a9cd6076",
+        "reviewer": "site-review-3qeCOJ7xFbVvs48fsqdYksDfGHyuSIH71hontsVk_Yk",
+        "source_sha256": "9b79530e16931a7e4564034dbb79554b5f7540db889392210dc435e9940b6659",
+        "target_digest": "a026e594bb004bfece9cbfff0ef4943eae2d6013d6639579bf4ffe41f2f4fad7"
+      },
       "source": {
         "authors": [
           "Mao-Sheng Li",
@@ -35,7 +59,7 @@
         "revision": "8840c2ced07b20fe38e51b5613e48419a9cd6076",
         "sha256": "9b79530e16931a7e4564034dbb79554b5f7540db889392210dc435e9940b6659"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a026e594bb004bfece9cbfff0ef4943eae2d6013d6639579bf4ffe41f2f4fad7"
     }
   }
