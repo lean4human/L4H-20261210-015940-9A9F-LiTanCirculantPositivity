@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The NeZero binder excludes order zero. For order one the single diagonal entry and k = 0 give the one-by-one identity.",
+      "clause": "universal-correlation-positivity",
+      "conclusion": "The positive implication requires Matrix.PosSemidef of the specified associated circulant matrix for each admissible H. Lean states the affirmative proposition of the question.",
+      "definitions": "Section II defines the correlation matrices through Hermitian positive semidefiniteness and unit diagonal. Matrix.PosSemidef includes Hermitian symmetry.",
+      "dependencies": "The consequent uses the transform in Target.lean. Mathlib supplies the finite complex matrix type and positive semidefiniteness.",
+      "hypotheses": "The input hypotheses are H.PosSemidef and H i i = 1 at each index. They express membership in the class H_n in the Bargmann invariant setting.",
+      "nonvacuity": "The identity matrix at every positive order is a complex positive semidefinite input with all diagonal entries equal to one.",
+      "quantifiers": "Every positive natural order and every complex matrix on that finite index type is universally quantified. The unit condition ranges over every diagonal index.",
+      "scope_and_credit": "Li and Tan pose the conjecture in §III of arXiv:2412.08022v1. This registration uses the H_n domain from §II. The fixed TrureTuring result is a later refutation of the correlation-matrix form of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero uses the diagonal. For a shift by one the final paper row wraps to column one. For order one the sole row wraps to itself.",
+      "clause": "modular-index",
+      "conclusion": "Each factor and each phase uses the matrix entry at row l and column l plus k in the same cyclic labelling.",
+      "definitions": "Relabel the paper index l as l minus one in Fin n. Fin.ofNat n k represents the offset modulo n. Addition in Fin n gives the paper wraparound column.",
+      "dependencies": "The implementation uses Fin.ofNat and addition on Fin n together with the finite product and sum notation from Mathlib.",
+      "hypotheses": "Positive order supplies the nonempty residue index type. The transform supplies offsets in the range from zero through n minus one.",
+      "nonvacuity": "Every paper row has exactly one Fin n representative under the relabelling, and each offset selects a column for every row.",
+      "quantifiers": "For each positive n and offset k in the transform, the product and phase sum run through every row index l.",
+      "scope_and_credit": "The wraparound comes from §II, p. 2 and is used in §III, p. 5. The zero offset used by the coefficient formula acts as the identity on indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final row has its one in the first column. At order one the successor is the same index and the shift is the one-by-one identity.",
+      "clause": "cyclic-shift",
+      "conclusion": "The matrix raised to power k has the specified row-to-successor-column orientation from the paper and the frozen manuscript.",
+      "definitions": "Matrix.of constructs the complex matrix entrywise with the column test j = i + 1 in Fin n. This is the displayed paper shift with ones above the diagonal and at the wraparound.",
+      "dependencies": "Finite modular addition defines the successor. The powers in the transform use the ordinary multiplication of complex square matrices.",
+      "hypotheses": "Positive order ensures a cyclic successor for each row. The shift matrix is determined by n and has no extra hypotheses on H.",
+      "nonvacuity": "The cyclic successor permutation gives exactly one entry equal to one in each row and column at every positive order.",
+      "quantifiers": "The shift is fixed at each positive order n. Its entry rule applies to every pair of row and column indices.",
+      "scope_and_credit": "The entry orientation is fixed by the displayed C_n following Eq. (1) in §II, p. 2. The order-one convention follows the same entry rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative real axis uses the endpoint pi. Positive real entries have argument zero, including each diagonal entry equal to one.",
+      "clause": "principal-argument",
+      "conclusion": "The coefficient uses the real principal phase of each selected entry before it sums the phases and divides by n.",
+      "definitions": "The paper writes each entry in polar form with nonnegative modulus and phase in the interval open at minus pi and closed at pi. Complex.arg gives this principal branch.",
+      "dependencies": "The phase is implemented by Mathlib Complex.arg. The input of Complex.exp uses the real mean of these arguments multiplied by the imaginary unit.",
+      "hypotheses": "The polar angle is uniquely determined by a nonzero entry. The zero-entry convention has its own clause and the transform is total.",
+      "nonvacuity": "The diagonal entries of every admissible H are nonzero. Complex correlations may also have nonzero off-diagonal entries.",
+      "quantifiers": "The principal argument applies to each nonzero entry selected by each cyclic offset of each matrix in the domain.",
+      "scope_and_credit": "Section III, p. 5 specifies the principal interval when it defines the associated circulant coefficients. The frozen text expresses the phase as Arg.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At offset zero the unit diagonal excludes a zero factor. At order at least two an identity input has zero off-diagonal factors.",
+      "clause": "zero-entry",
+      "conclusion": "A single zero factor makes the entire coefficient zero. Its value is independent of the phase assigned to that zero factor.",
+      "definitions": "Complex.arg of zero equals zero in Mathlib. The chosen phase at zero supplies a total definition of the polar coefficient.",
+      "dependencies": "The correspondence uses Complex.arg_zero, the norm of zero, and the real power of zero with strictly positive exponent.",
+      "hypotheses": "Zero entries are allowed in the correlation matrix. The geometric mean uses modulus zero and a strictly positive exponent one divided by n.",
+      "nonvacuity": "Identity matrices at orders at least two are admissible and exhibit cyclic diagonals made of zero entries.",
+      "quantifiers": "The zero convention applies at every positive order and for every selected cyclic entry that equals zero.",
+      "scope_and_credit": "The paper permits r_ij = 0 in §III, p. 5 and the frozen manuscript fixes its irrelevant phase to zero, as in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the unit diagonal gives z_0 = 1. Any zero on a selected cyclic diagonal gives z_k = 0.",
+      "clause": "cyclic-coefficient",
+      "conclusion": "The coefficient in the manuscript is the product of the same two factors used by liTanCirculantCoefficient, with the real modulus factor and real mean cast into the complex numbers where needed.",
+      "definitions": "The first factor is the nonnegative geometric mean of the selected moduli. The second is the complex exponential of the imaginary unit times their real arithmetic mean phase.",
+      "dependencies": "Mathlib supplies the complex norm and argument, real power, finite product, finite sum and complex exponential. The target uses ordinary multiplication of complex numbers.",
+      "hypotheses": "Positive order makes both divisions by n defined with a positive reciprocal. The complex norm gives nonnegative factors for the real power.",
+      "nonvacuity": "The formula applies at all positive orders, including order one, where the geometric and arithmetic means each use a single entry.",
+      "quantifiers": "Each k from zero through n minus one gives one coefficient. Both the product and the sum run through all n cyclically selected entries.",
+      "scope_and_credit": "Section III, p. 5 defines z_k and the averaged phase. The frozen formula substitutes the explicit phase average into the exponential.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 summand is the identity on admissible input. This is the only summand at order one. The index k = n is excluded.",
+      "clause": "circulant-transform",
+      "conclusion": "The value produced by the finite matrix sum is C_H. Its positive semidefiniteness is precisely the conclusion in wishpool_target_prop.",
+      "definitions": "The k-th summand is z_k times the k-th matrix power of the displayed shift. In Lean the complex coefficient acts by scalar multiplication.",
+      "dependencies": "Finset.range enumerates the natural exponents. Ordinary matrix powers, scalar action and finite matrix addition implement the displayed sum.",
+      "hypotheses": "The coefficient and shift use the same positive order and the same input index type. No invertibility or strict positivity of H is assumed.",
+      "nonvacuity": "Every admissible positive order gives a nonempty range containing zero and a square complex output of the input size.",
+      "quantifiers": "The transform has one summand for each natural offset k below n. The series ranges over all n offsets including zero.",
+      "scope_and_credit": "The sum is displayed in §III, p. 5 and follows the circulant decomposition in §II, p. 2. The registered conclusion tests this particular construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "950c06e1f09c222b9ba2d7159be925c6a98625dd372e25671a3efee2fcfd7f9e",
+  "repository": "lean4human/L4H-20261210-015940-9A9F-LiTanCirculantPositivity",
+  "reviewer_operation": "site-review-3qeCOJ7xFbVvs48fsqdYksDfGHyuSIH71hontsVk_Yk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the universal positive-order correlation-matrix implication and supplies the modular indexing, cyclic shift, principal and zero phase conventions, coefficient formula and matrix sum. The matched Target.lean fragments cover every binder, hypothesis, definition and the positive semidefinite conclusion. Section II, p. 2 and Section III, p. 5 of arXiv:2412.08022v1 supply the mathematical reading and locate the conjecture. The separately posed Bargmann set questions have their own scope.",
+  "source_digest": "9b79530e16931a7e4564034dbb79554b5f7540db889392210dc435e9940b6659",
+  "target_id": "proposition"
+}
